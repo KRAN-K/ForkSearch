@@ -226,7 +226,7 @@ async function signIn() {
     box.textContent = /fetch|network|load failed/i.test(e.message || '') ? 'Sign-in isn\'t available here. You can keep using guest mode.' : (e.message || 'Failed');
   } finally { signingIn = false; }
 }
-function openAccount() { $('#devbox').hidden = true; refreshAccount(); $('#settings').showModal(); }
+function openAccount() { $('#manual').hidden = !!(LOGIN_URL || window.forkNative || window.Capacitor) || !!store.get('ghtoken'); $('#devbox').hidden = true; refreshAccount(); $('#settings').showModal(); }
 $('#settingsBtn').addEventListener('click', openAccount);
 $('#signin').addEventListener('click', signIn);
 $('#signout').addEventListener('click', () => { store.set('ghtoken', ''); store.set('login', ''); store.set('avatar', ''); store.set('guest', '1'); refreshAccount(); });
@@ -239,3 +239,11 @@ if (!store.get('ghtoken') && !store.get('guest')) $('#gate').showModal();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 refreshAccount();
+
+$('#saveTok').addEventListener('click', async () => {
+  const t = $('#token').value.trim(), msg = $('#tokmsg');
+  if (!t) { msg.textContent = 'Paste the token first.'; return; }
+  msg.textContent = 'Checking…'; store.set('ghtoken', t);
+  try { await gh('/user'); store.set('guest', ''); $('#token').value = ''; msg.textContent = ''; $('#manual').hidden = true; await refreshAccount(); }
+  catch (e) { store.set('ghtoken', ''); msg.textContent = e.status === 401 ? 'GitHub rejected that token. Make sure you copied all of it.' : e.message; }
+});

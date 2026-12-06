@@ -41,6 +41,12 @@
     <h2>Account</h2>
     <p id="who" class="muted"></p>
     <div id="devbox" hidden></div>
+    <div id="manual" hidden>
+      <p class="muted">1. <a href="https://github.com/settings/tokens/new?description=Fork%20Search" target="_blank" rel="noopener">Create a GitHub token</a>: leave every box unticked, scroll down, tap Generate, copy it.<br>2. Paste it here:</p>
+      <input id="token" type="password" placeholder="ghp_…" autocomplete="off" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:16px">
+      <div id="tokmsg" class="muted"></div>
+      <button type="button" id="saveTok" style="width:100%;margin:8px 0">Save token</button>
+    </div>
     <div class="row" style="flex-direction:column">
       <button type="button" id="signin">Sign in with GitHub</button>
       <button type="button" id="signout" class="ghost" hidden>Sign out</button>
