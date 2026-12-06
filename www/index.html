@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0d1117">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Fork Search</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Fork Search</h1>
+  <button id="settingsBtn" class="ghost" aria-label="Settings">⚙</button>
+</header>
+
+<form id="searchForm">
+  <input id="q" type="search" placeholder="Search GitHub repos (or owner/repo)…" autocomplete="off" required>
+  <button type="submit">Search</button>
+</form>
+
+<div class="opts">
+  <label><input type="checkbox" id="deleted"> Also look for forks of deleted repos</label>
+  <select id="sort" aria-label="Sort">
+    <option value="stars">Most stars</option>
+    <option value="forks">Most forks</option>
+    <option value="updated">Recently updated</option>
+    <option value="">Best match</option>
+  </select>
+</div>
+
+<div id="status" role="status"></div>
+<main id="results"></main>
+<div id="more" hidden><button id="moreBtn">Load more repos</button></div>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Account</h2>
+    <p id="who" class="muted"></p>
+    <div id="devbox" hidden></div>
+    <div class="row" style="flex-direction:column">
+      <button type="button" id="signin">Sign in with GitHub</button>
+      <button type="button" id="signout" class="ghost" hidden>Sign out</button>
+      <button value="close" class="ghost">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="gate">
+  <form method="dialog">
+    <h2>Welcome</h2>
+    <p class="muted">Sign in for higher GitHub rate limits, or just search as a guest. You can switch any time in ⚙.</p>
+    <div class="row" style="flex-direction:column">
+      <button type="button" id="gateSignin">Sign in with GitHub</button>
+      <button type="button" id="gateGuest" class="ghost">Continue as guest</button>
+    </div>
+    <p class="muted">Guest limits: 60 API calls/hr, 10 searches/min.</p>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

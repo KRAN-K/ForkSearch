@@ -1,0 +1,22 @@
+{
+  "name": "fork-search",
+  "version": "1.0.0",
+  "description": "GitHub repo search with fork dropdowns",
+  "main": "main.js",
+  "scripts": {
+    "sync": "node sync.js",
+    "start": "npm run sync && electron .",
+    "dist": "npm run sync && electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.forksearch.app",
+    "productName": "Fork Search",
+    "files": ["main.js", "preload.js", "www/**/*"],
+    "win": { "target": "portable" },
+    "portable": { "artifactName": "ForkSearch-${version}.exe" }
+  }
+}

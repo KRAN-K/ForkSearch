@@ -1,0 +1,7 @@
+{
+  "appId": "com.forksearch.app",
+  "appName": "Fork Search",
+  "webDir": "www",
+  "plugins": { "CapacitorHttp": { "enabled": true } },
+  "server": { "androidScheme": "https" }
+}

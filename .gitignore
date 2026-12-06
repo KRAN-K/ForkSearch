@@ -1,0 +1,5 @@
+node_modules/
+windows/www/
+windows/dist/
+android/www/
+android/android/
