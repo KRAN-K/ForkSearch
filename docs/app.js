@@ -187,13 +187,24 @@ async function loginPost(url, body) {
 async function refreshAccount() {
   const on = !!store.get('ghtoken');
   $('#signin').hidden = on; $('#signout').hidden = !on;
-  $('#who').textContent = on ? 'Signed in with GitHub ✓' : 'Guest mode';
-  if (on) { try { const u = await gh('/user'); $('#who').textContent = 'Signed in as ' + u.login + ' ✓'; } catch {} }
+  const pill = $('#settingsBtn'), av = $('#avatar');
+  const show = (login, avatar) => {
+    pill.classList.toggle('on', on);
+    $('#pill').textContent = on ? (login ? '@' + login : 'Signed in') : 'Guest';
+    av.hidden = !(on && avatar); if (on && avatar) av.src = avatar;
+    $('#who').textContent = on ? (login ? 'Signed in as ' + login + ' ✓' : 'Signed in with GitHub ✓') : 'Guest mode. Sign in for higher search limits.';
+  };
+  show(on ? store.get('login') : '', on ? store.get('avatar') : '');
+  if (on) {
+    try { const u = await gh('/user'); store.set('login', u.login); store.set('avatar', u.avatar_url); show(u.login, u.avatar_url); }
+    catch (e) { if (e.status === 401) { store.set('ghtoken', ''); store.set('login', ''); store.set('avatar', ''); refreshAccount(); } }
+  }
 }
 let signingIn = false;
 async function signIn() {
   if (LOGIN_URL && /^https?:$/.test(location.protocol) && !window.Capacitor) { location.href = LOGIN_URL + '/login'; return; }
   const box = $('#devbox'); box.hidden = false; box.className = 'muted';
+  if (!LOGIN_URL && !window.forkNative && !window.Capacitor) { box.textContent = 'Sign-in isn\'t switched on for the web version yet. You\'re in guest mode, and search works fine.'; return; }
   if (!CLIENT_ID) { box.textContent = 'Sign-in is not set up in this build yet.'; return; }
   if (signingIn) return;
   signingIn = true; box.textContent = 'Contacting GitHub…';
@@ -218,7 +229,7 @@ async function signIn() {
 function openAccount() { $('#devbox').hidden = true; refreshAccount(); $('#settings').showModal(); }
 $('#settingsBtn').addEventListener('click', openAccount);
 $('#signin').addEventListener('click', signIn);
-$('#signout').addEventListener('click', () => { store.set('ghtoken', ''); store.set('guest', '1'); refreshAccount(); });
+$('#signout').addEventListener('click', () => { store.set('ghtoken', ''); store.set('login', ''); store.set('avatar', ''); store.set('guest', '1'); refreshAccount(); });
 
 /* ---------- first launch: sign in or continue as guest ---------- */
 $('#gateGuest').addEventListener('click', () => { store.set('guest', '1'); $('#gate').close(); });
@@ -226,3 +237,5 @@ $('#gateSignin').addEventListener('click', () => { $('#gate').close(); openAccou
 if (!store.get('ghtoken') && !store.get('guest')) $('#gate').showModal();
 
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+refreshAccount();

@@ -32,3 +32,7 @@ dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);borde
 dialog::backdrop{background:rgba(0,0,0,.6)}
 .row{display:flex;gap:8px;margin-top:10px;justify-content:flex-end}
 .muted{color:var(--mut);font-size:13px}
+.pill{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:20px;font-size:14px}
+.pill img{width:22px;height:22px;border-radius:50%}
+.pill.on{border-color:#3fb950}
+.pill.on span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3fb950;margin-right:6px}
